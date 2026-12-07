@@ -2,7 +2,7 @@
 <html lang="sl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Maserati – Canvas, SVG in PNG</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
@@ -136,6 +136,21 @@
 </footer>
 
 <script>
+// Onemogočena povečava in pomanjšava strani
+document.addEventListener("wheel", function (e) {                    // Ctrl + kolešček miške / pinch na tipkovnici
+    if (e.ctrlKey) e.preventDefault();
+}, { passive: false });
+document.addEventListener("keydown", function (e) {                  // Ctrl/Cmd + plus, minus, 0
+    if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "_", "0"].indexOf(e.key) !== -1) e.preventDefault();
+});
+["gesturestart", "gesturechange", "gestureend"].forEach(function (ime) {   // Safari (iOS, macOS)
+    document.addEventListener(ime, function (e) { e.preventDefault(); });
+});
+document.addEventListener("touchmove", function (e) {                // pinch z dvema prstoma
+    if (e.touches.length > 1) e.preventDefault();
+}, { passive: false });
+document.documentElement.style.touchAction = "manipulation";         // brez povečave z dvojnim tapom
+
 // Koordinate so celoštevilske (enota = desetinka prvotne enote); platno je veliko 720 x 770 točk
 function narisiZnak(context, barva) {
             context.fillStyle = barva;
